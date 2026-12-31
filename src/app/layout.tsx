@@ -14,8 +14,8 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
-const TITLE = `${PROFILE.name} — Data Scientist & ML Engineer | Python, AI & LLM Developer`;
-const DESC = `${PROFILE.name} — Data Scientist & ML Engineer from Alwar, India. I build AI assistants, RAG chatbots, ML models and production dashboards with Python, Django and LLMs.`;
+const TITLE = `${PROFILE.name} — MES & ERP Software Developer | Python, Django & React`;
+const DESC = `${PROFILE.name} — MES & ERP Software Developer from Alwar, India. I build production, quality and traceability software and dashboards with Python, Django, React and SQL.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.url),
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   description: DESC,
   applicationName: `${PROFILE.name} Portfolio`,
   keywords: [
-    "Mohit Sharma", "Mohit Sharma portfolio", "Mohit Sharma data scientist", "Mohit Sharma ML engineer", "mohitsrma",
-    "data scientist India", "machine learning engineer India", "AI engineer Rajasthan", "Python developer Alwar",
-    "LLM developer", "RAG chatbot developer", "Django developer", "data scientist portfolio", "Nexvorta founder",
+    "Mohit Sharma", "Mohit Sharma portfolio", "Mohit Sharma MES developer", "Mohit Sharma software developer", "mohitsrma",
+    "MES developer India", "ERP developer India", "software developer Rajasthan", "Python developer Alwar",
+    "LLM developer", "RAG chatbot developer", "Django developer", "React developer", "software developer portfolio",
   ],
   authors: [{ name: PROFILE.name, url: PROFILE.url }],
   creator: PROFILE.name,

@@ -34,11 +34,11 @@ export default function Image() {
             <span style={{ color: "#b6ff3b" }}>.</span>
           </div>
           <div style={{ fontSize: 40, color: "#b6ff3b" }}>{PROFILE.role}</div>
-          <div style={{ fontSize: 28, color: "#8d95a8" }}>Python · Machine Learning · LLMs · Django · Dashboards</div>
+          <div style={{ fontSize: 28, color: "#8d95a8" }}>Python · Django · React · SQL · Dashboards</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#8d95a8" }}>
           <span>{PROFILE.location}</span>
-          <span>Founder @ Nexvorta</span>
+          <span>MES Developer @ Daikin</span>
         </div>
       </div>
     ),

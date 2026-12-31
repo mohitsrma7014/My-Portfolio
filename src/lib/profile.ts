@@ -3,15 +3,15 @@
 export const PROFILE = {
   name: "Mohit Sharma",
   firstName: "Mohit",
-  role: "Data Scientist & ML Engineer",
-  roles: ["Data Scientist", "ML Engineer", "AI / LLM Developer", "Founder @ Nexvorta"],
-  tagline: "I turn messy data into intelligent systems that run real businesses.",
+  role: "MES & ERP Software Developer",
+  roles: ["MES Developer", "ERP Developer", "Full-stack Developer", "AI / LLM Developer"],
+  tagline: "I build the software that production and quality teams run on.",
   summary:
-    "Self-driven Machine Learning Engineer and Data Scientist with hands-on experience building AI-powered systems, NLP chatbots and intelligent dashboards. I automate workflows, deploy ML models and integrate LLMs with business applications — with a keen focus on solving real-world problems using data.",
+    "MES developer with 3+ years of experience, including internships, building production, quality and process software with Django, React and SQL. I developed core modules of a manufacturing ERP covering forging, CNC, purchase and quality, and I use ML and LLMs where they solve a real problem.",
   location: "Alwar, Rajasthan, India",
-  availability: "Open to remote work & relocation",
+  availability: "MES Developer at Daikin",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mohitsrma.vercel.app").replace(/\/$/, ""),
-  email: "mohitsrma7014@gmail.com",
+  email: "mohitsharma.stack@gmail.com",
   phone: "+91 70140 28949",
   phoneHref: "tel:+917014028949",
   whatsappHref: "https://wa.me/917014028949",
@@ -21,13 +21,12 @@ export const PROFILE = {
     github: "https://github.com/mohitsrma7014",
     linkedin: "https://www.linkedin.com/in/mohitsrma",
   },
-  venture: { name: "Nexvorta", url: "", /* set to https://nexvorta.com once live */ desc: "Technology for every industry — my software company building custom software, AI, ERP and cloud solutions for businesses in India and worldwide." },
 };
 
 export const STATS = [
-  { value: "2+", label: "years building production systems" },
+  { value: "3+", label: "years of experience, including internships" },
   { value: "40%", label: "efficiency gain from production dashboards" },
-  { value: "60%", label: "fewer compliance errors via traceability" },
+  { value: "60%", label: "fewer process and compliance errors" },
   { value: "70%", label: "less manual HR reporting effort" },
 ];
 
@@ -43,29 +42,31 @@ export type Experience = {
 
 export const EXPERIENCE: Experience[] = [
   {
-    role: "Founder",
-    company: "Nexvorta",
-    period: "2026 – Present",
-    place: "Alwar, Rajasthan",
-    type: "Venture",
+    role: "Engineer, Production Engineering (MES Developer)",
+    company: "Daikin",
+    period: "Dec 2026 – Present",
+    place: "Neemrana, Rajasthan",
     points: [
-      "Founding a technology company that builds custom software, AI, ERP and cloud solutions for finance, manufacturing, corporate, services and MSME businesses.",
-      "Designed and built the company website: 3D WebGL hero, interactive solution builder, full technical SEO.",
+      "Building a React and Django web application to bring spare parts and gate-pass tracking into one portal.",
+      "Developing dashboards and Excel-based tools for data monitoring and root-cause analysis.",
     ],
-    tech: ["Next.js", "TypeScript", "Three.js", "SEO", "Product"],
+    tech: ["React", "Django", "Python", "SQL", "MES"],
   },
   {
     role: "Data Scientist & Automation Developer",
     company: "SSB Engineers Pvt. Ltd.",
-    period: "Apr 2024 – Present",
+    period: "Apr 2024 – Nov 2026",
     place: "Alwar, Rajasthan",
     points: [
-      "Deployed production and quality dashboards, increasing efficiency by 40%.",
-      "Built a real-time traceability system that reduced compliance errors by 60%.",
+      "Developed forging, CNC, raw material, purchase and quality modules of an ERP with 30+ users.",
+      "Built batch and heat-code traceability across forging, CNC and heat treatment to find the source of quality failures.",
+      "Automated planned vs. actual production tracking, reducing process and compliance errors by 60%.",
+      "Built production, rejection and furnace dashboards used daily across departments, improving efficiency by 40%.",
+      "Built purchase-order approval with digital signatures (RSA-PSS) and public QR-code verification.",
       "Developed an NLP assistant for natural-language database querying and internal insights.",
       "Automated the HR reporting pipeline with Python, SQL and Django.",
     ],
-    tech: ["Python", "Django", "SQL", "NLP", "Data Pipelines"],
+    tech: ["Python", "Django", "React", "MySQL", "ERP", "NLP"],
   },
   {
     role: "AI / Backend Developer (GPT Integrations)",
@@ -113,6 +114,26 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    title: "Manufacturing Traceability & Quality Dashboards",
+    story: "At SSB Engineers I built the systems the shop floor ran on: real-time part traceability from raw material to dispatch, production and quality dashboards for supervisors and management, and statistical process control (SPC) charts with anomaly detection. Traceability cut compliance errors by 60%, and the dashboards improved efficiency by 40%.",
+    cat: "Data & Dashboards",
+    summary: "Production, quality and traceability systems running on a real shop floor.",
+    points: ["Real-time part traceability — compliance errors down 60%", "Production & quality dashboards — efficiency up 40%", "SPC charts and anomaly detection for quality monitoring"],
+    tech: ["Python", "Django", "React", "PostgreSQL", "Plotly"],
+    badge: "Built at SSB Engineers",
+    featured: true,
+  },
+  {
+    title: "FinPulse — Personal Finance App",
+    story: "Income, EMIs, savings and shared expenses usually end up spread across notes and spreadsheets. FinPulse brings them into one web app: each person signs in to their own private account to track income, EMIs, savings, goals and split expenses. It is built with React and Vite, uses Supabase for sign-in and data, and is live on Vercel.",
+    cat: "Web",
+    summary: "A multi-user web app to track income, EMIs, savings, goals and shared expenses.",
+    points: ["Private account for every user", "Income, EMIs, savings and goals in one place", "Split expenses with other people"],
+    tech: ["React", "Vite", "Supabase"],
+    live: "https://myftracker.vercel.app",
+    featured: true,
+  },
+  {
     title: "Multi-Document AI Chatbot",
     story: "Teams often need answers that are spread across many PDFs, manuals and reports. I built a chatbot that indexes multiple documents into vector embeddings with FAISS, retrieves the most relevant passages for each question and asks an OpenAI model to answer using only that context. Conversation history is kept so follow-up questions work naturally, giving domain-specific Q&A over private documents without fine-tuning a model.",
     cat: "AI & ML",
@@ -142,16 +163,6 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
-    title: "Manufacturing Traceability & Quality Dashboards",
-    story: "At SSB Engineers I build the systems the shop floor runs on: real-time part traceability from raw material to dispatch, production and quality dashboards for supervisors and management, and statistical process control (SPC) charts with anomaly detection. Traceability cut compliance errors by 60%, and the dashboards improved efficiency by 40%.",
-    cat: "Data & Dashboards",
-    summary: "Production, quality and traceability systems running on a real shop floor.",
-    points: ["Real-time part traceability — compliance errors down 60%", "Production & quality dashboards — efficiency up 40%", "SPC charts and anomaly detection for quality monitoring"],
-    tech: ["Python", "Django", "React", "PostgreSQL", "Plotly"],
-    badge: "In production · SSB Engineers",
-    featured: true,
-  },
-  {
     title: "Employee Analytics Dashboard",
     story: "HR reports used to be compiled by hand from attendance and payroll data every month. I built a Django + MySQL dashboard that tracks attendance, salary and KPIs from internal data and generates the reports automatically — cutting manual reporting effort by 70%.",
     cat: "Data & Dashboards",
@@ -166,16 +177,6 @@ export const PROJECTS: Project[] = [
     summary: "Ask the company database questions in plain English and get instant insights.",
     points: ["Natural-language to SQL querying", "Internal insights without writing code"],
     tech: ["Python", "NLP", "LLMs", "SQL"],
-  },
-  {
-    title: "Nexvorta — Company Website",
-    story: "The website for my own technology company. A custom WebGL shader renders thousands of particles that morph into a different shape for each industry; visitors can re-tune the whole site to their industry, generate an instant solution blueprint and estimate ROI. It ships with full technical SEO: structured data, generated social images and 20+ landing pages.",
-    cat: "Web",
-    summary: "My company's site: a WebGL particle hero that morphs per industry, an instant solution blueprint builder and full SEO.",
-    points: ["Three.js shader particles with morphing shapes", "Interactive Solution Builder & ROI calculator", "JSON-LD, OG images, 20+ SEO landing pages"],
-    tech: ["Next.js", "TypeScript", "Three.js", "Tailwind"],
-    badge: "Launching soon",
-    featured: true,
   },
   {
     title: "Jeet Autotech",
@@ -233,7 +234,7 @@ export const SKILLS: { group: string; items: { name: string; level: number; note
       { name: "Django / DRF", level: 85, note: "REST APIs, production systems" },
       { name: "Pandas / NumPy", level: 90, note: "Cleaning, feature engineering" },
       { name: "PostgreSQL / MySQL", level: 80, note: "Design, migrations, tuning" },
-      { name: "Node.js / Next.js", level: 70, note: "APIs, modern web apps" },
+      { name: "React / Next.js / Node.js", level: 70, note: "APIs, modern web apps" },
     ],
   },
   {
@@ -248,7 +249,7 @@ export const SKILLS: { group: string; items: { name: string; level: number; note
 ];
 
 export const STACK_MARQUEE = [
-  "Python", "Django", "OpenAI", "LLMs", "FAISS", "Scikit-learn", "XGBoost", "TensorFlow", "Pandas", "SQL", "PostgreSQL",
+  "MES", "ERP", "Python", "Django", "React", "OpenAI", "LLMs", "FAISS", "Scikit-learn", "XGBoost", "TensorFlow", "Pandas", "SQL", "PostgreSQL",
   "Plotly", "Next.js", "TypeScript", "Three.js", "Docker", "AWS", "Hugging Face",
 ];
 

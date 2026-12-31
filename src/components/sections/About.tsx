@@ -26,11 +26,11 @@ function Code() {
       <code>
         <span className={c}># about.py</span>{"\n"}
         <span className={k}>class</span> <span className="text-[#22d3ee]">MohitSharma</span>:{"\n"}
-        {"    "}role     = <span className={s}>&quot;Data Scientist &amp; ML Engineer&quot;</span>{"\n"}
+        {"    "}role     = <span className={s}>&quot;MES &amp; ERP Software Developer&quot;</span>{"\n"}
         {"    "}based_in = <span className={s}>&quot;Alwar, Rajasthan 🇮🇳&quot;</span>{"\n"}
-        {"    "}founder  = <span className={s}>&quot;Nexvorta&quot;</span>{"\n"}
-        {"    "}stack    = [<span className={s}>&quot;Python&quot;</span>, <span className={s}>&quot;Django&quot;</span>, <span className={s}>&quot;LLMs&quot;</span>, <span className={s}>&quot;SQL&quot;</span>]{"\n"}
-        {"    "}years_shipping = <span className={n}>2</span>{"\n\n"}
+        {"    "}works_at = <span className={s}>&quot;Daikin&quot;</span>{"\n"}
+        {"    "}stack    = [<span className={s}>&quot;Python&quot;</span>, <span className={s}>&quot;Django&quot;</span>, <span className={s}>&quot;React&quot;</span>, <span className={s}>&quot;SQL&quot;</span>]{"\n"}
+        {"    "}years_shipping = <span className={n}>3</span>{"\n\n"}
         {"    "}<span className={k}>def</span> <span className="text-[#22d3ee]">solve</span>(self, problem):{"\n"}
         {"        "}data  = self.<span className="text-[#22d3ee]">understand</span>(problem){"\n"}
         {"        "}model = self.<span className="text-[#22d3ee]">build</span>(data){"\n"}
@@ -44,7 +44,7 @@ export function About() {
   return (
     <section id="about" className="scroll-mt-24 py-24 sm:py-32">
       <div className="container-x">
-        <SectionHeading eyebrow="About me" title={<>Engineer by training. <span className="text-muted">Data scientist by obsession.</span></>} />
+        <SectionHeading eyebrow="About me" title={<>Engineer by training. <span className="text-muted">Software developer by choice.</span></>} />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
@@ -56,8 +56,8 @@ export function About() {
               <p className="text-lg leading-relaxed text-text/85">{PROFILE.summary}</p>
               <p className="mt-4 leading-relaxed text-muted">
                 My background in mechanical engineering means I understand the shop floor as well as the database. I&apos;ve put
-                ML and dashboards into real factories, wired GPT into customer-support workflows, and I&apos;m now building{" "}
-                <span className="text-text">Nexvorta</span> to bring that same craft to businesses everywhere.
+                ERP modules and dashboards into real factories, wired GPT into customer-support workflows, and I now work on
+                MES software at <span className="text-text">Daikin</span>.
               </p>
             </Reveal>
             <Reveal delay={100} className="overflow-hidden rounded-2xl border border-line bg-[#08090b]">

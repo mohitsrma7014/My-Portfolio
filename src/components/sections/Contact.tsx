@@ -2,41 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, ArrowUp, Check, Mail, MessageCircle, Phone, Rocket, Terminal } from "lucide-react";
+import { ArrowRight, ArrowUp, Check, Mail, MessageCircle, Phone, Terminal } from "lucide-react";
 import { PROFILE } from "@/lib/profile";
 import { Reveal, SectionHeading } from "@/components/ui/primitives";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { useShell } from "@/components/layout/Shell";
-
-export function Venture() {
-  const v = PROFILE.venture;
-  return (
-    <section className="py-16">
-      <div className="container-x">
-        <Reveal className="relative overflow-hidden rounded-[2rem] border border-line bg-surface p-8 sm:p-12">
-          <div className="grid-bg absolute inset-0 opacity-50" />
-          <div aria-hidden="true" className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#22e6ff] opacity-20 blur-3xl" />
-          <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto]">
-            <div>
-              <p className="eyebrow flex items-center gap-2"><Rocket className="h-3.5 w-3.5" /> Currently building</p>
-              <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                {v.name}<span className="text-[#22e6ff]">.</span>
-              </h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{v.desc}</p>
-            </div>
-            {v.url ? (
-              <a href={v.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#22e6ff] px-6 py-3 text-sm font-semibold text-bg">
-                Visit {v.name} <ArrowRight className="h-4 w-4" />
-              </a>
-            ) : (
-              <span className="rounded-full border border-line-strong px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-muted">Launching soon</span>
-            )}
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");

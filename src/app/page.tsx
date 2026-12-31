@@ -7,7 +7,7 @@ import { About, Marquee, Philosophy } from "@/components/sections/About";
 import { Education, Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
-import { Contact, Venture } from "@/components/sections/Contact";
+import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -17,7 +17,7 @@ const profilePageLd = {
   url: PROFILE.url,
   name: `${PROFILE.name} — Portfolio`,
   mainEntity: { "@id": PERSON_ID },
-  dateModified: "2026-10-04",
+  dateModified: "2026-12-31",
 };
 
 export default function Home() {
@@ -30,7 +30,6 @@ export default function Home() {
       <Experience />
       <Philosophy />
       <Projects />
-      <Venture />
       <Skills />
       <Education />
       <Contact />

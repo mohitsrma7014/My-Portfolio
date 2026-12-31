@@ -1,4 +1,4 @@
-import { Award, Briefcase, GraduationCap, Rocket } from "lucide-react";
+import { Award, Briefcase, GraduationCap } from "lucide-react";
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "@/lib/profile";
 import { Reveal, SectionHeading } from "@/components/ui/primitives";
 
@@ -13,11 +13,10 @@ export function Experience() {
         />
         <ol className="relative mt-14 space-y-6 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-px before:bg-gradient-to-b before:from-accent before:via-line-strong before:to-transparent sm:before:left-[23px]">
           {EXPERIENCE.map((e, i) => {
-            const Icon = e.type === "Venture" ? Rocket : Briefcase;
             return (
               <Reveal as="li" key={e.company} delay={i * 60} className="relative pl-14 sm:pl-16">
                 <span className="absolute left-0 top-6 grid h-10 w-10 place-items-center rounded-full border border-accent bg-bg text-accent shadow-[0_0_24px_-6px_var(--accent)] sm:h-12 sm:w-12">
-                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                  <Briefcase className="h-4 w-4 sm:h-5 sm:w-5" />
                 </span>
                 <article className="rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-line-strong sm:p-8">
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -27,7 +26,7 @@ export function Experience() {
                     </div>
                     <div className="text-right font-mono text-xs text-muted">
                       <p>{e.period}</p>
-                      <p className="mt-1">{e.place}{e.type && e.type !== "Venture" ? ` · ${e.type}` : ""}</p>
+                      <p className="mt-1">{e.place}{e.type ? ` · ${e.type}` : ""}</p>
                     </div>
                   </div>
                   <ul className="mt-5 space-y-2">

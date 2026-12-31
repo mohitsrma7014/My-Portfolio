@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { PROFILE, PROJECTS, projectSlug } from "@/lib/profile";
 
 // Bump when content changes so search engines re-crawl.
-const UPDATED = new Date("2026-10-04");
+const UPDATED = new Date("2026-12-31");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (path: string, priority: number) => ({ url: `${PROFILE.url}${path}`, lastModified: UPDATED, changeFrequency: "monthly" as const, priority });
