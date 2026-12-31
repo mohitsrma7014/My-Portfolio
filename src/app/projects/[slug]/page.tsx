@@ -57,13 +57,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <JsonLd data={workLd} />
       <JsonLd data={breadcrumbLd([{ name: "Projects", path: "/projects" }, { name: p.title, path }])} />
       <div className="container-x max-w-4xl">
-        <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <Link href="/" className="hover:text-text">Home</Link> / <Link href="/projects" className="hover:text-text">Projects</Link> /{" "}
           <span className="text-accent">{p.title}</span>
         </nav>
-        <p className="mt-8 font-mono text-[11px] uppercase tracking-widest text-accent">{p.cat}</p>
+        <p className="mt-8 text-xs font-medium text-accent">{p.cat}</p>
         <h1 className="mt-3 font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">{p.title}</h1>
-        {p.badge && <p className="mt-4 inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs text-accent">{p.badge}</p>}
+        {p.badge && <p className="mt-4 inline-block rounded-full bg-surface-2 px-3 py-1 text-xs text-accent">{p.badge}</p>}
         <p className="mt-6 text-xl leading-relaxed text-text/90">{p.summary}</p>
 
         {(p.live || p.code) && (
@@ -95,14 +95,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               ))}
             </ul>
           </div>
-          <aside className="h-fit rounded-2xl border border-line bg-surface p-6">
-            <h2 className="font-mono text-[11px] uppercase tracking-widest text-muted">Tech stack</h2>
+          <aside className="h-fit rounded-2xl soft-card p-6">
+            <h2 className="text-xs font-medium text-muted">Tech stack</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {p.tech.map((t) => (
-                <li key={t} className="rounded-md bg-white/5 px-2.5 py-1 font-mono text-xs">{t}</li>
+                <li key={t} className="rounded-full bg-surface-2 px-3 py-1 text-xs">{t}</li>
               ))}
             </ul>
-            <h2 className="mt-6 font-mono text-[11px] uppercase tracking-widest text-muted">Built by</h2>
+            <h2 className="mt-6 text-xs font-medium text-muted">Built by</h2>
             <p className="mt-2">
               <Link href="/" className="font-medium hover:text-accent">{PROFILE.name}</Link>
               <span className="block text-sm text-muted">{PROFILE.role}</span>
@@ -110,9 +110,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </aside>
         </div>
 
-        <div className="mt-16 rounded-3xl border border-line bg-surface p-8">
-          <p className="font-display text-2xl font-semibold">Want something like this for your team?</p>
-          <p className="mt-2 text-muted">{PROFILE.availability}. Let&apos;s talk about what you&apos;re building.</p>
+        <div className="mt-16 rounded-3xl soft-card p-8">
+          <p className="font-display text-2xl font-semibold">Want to know more about this project?</p>
+          <p className="mt-2 text-muted">{PROFILE.availability}. Happy to walk you through how it was built.</p>
           <Link href="/#contact" className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg">
             Get in touch <ArrowRight className="h-4 w-4" />
           </Link>
@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <ArrowLeft className="h-4 w-4" /> All projects
           </Link>
           <Link href={`/projects/${projectSlug(next)}`} className="group text-right">
-            <span className="block font-mono text-[10px] uppercase tracking-widest text-muted">Next project</span>
+            <span className="block text-xs font-medium text-muted">Next project</span>
             <span className="font-display text-lg group-hover:text-accent">{next.title} →</span>
           </Link>
         </nav>

@@ -30,7 +30,7 @@ export default function ProjectsPage() {
       <JsonLd data={listLd} />
       <JsonLd data={breadcrumbLd([{ name: "Projects", path: "/projects" }])} />
       <div className="container-x">
-        <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <Link href="/" className="hover:text-text">Home</Link> / <span className="text-accent">Projects</span>
         </nav>
         <h1 className="mt-6 max-w-4xl font-display text-4xl font-semibold tracking-tight sm:text-6xl">
@@ -43,10 +43,10 @@ export default function ProjectsPage() {
           {PROJECTS.map((p, i) => (
             <Reveal as="li" key={p.title} delay={(i % 4) * 50}>
               <Link href={`/projects/${projectSlug(p)}`} className="group grid gap-3 py-7 sm:grid-cols-12 sm:items-center">
-                <span className="font-mono text-xs text-muted sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-sm text-muted sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
                 <span className="sm:col-span-5">
                   <span className="block font-display text-2xl font-semibold transition-colors group-hover:text-accent">{p.title}</span>
-                  <span className="mt-1 block font-mono text-[11px] uppercase tracking-widest text-muted">{p.cat}</span>
+                  <span className="mt-1 block text-xs font-medium text-muted">{p.cat}</span>
                 </span>
                 <span className="text-sm text-muted sm:col-span-5">{p.summary}</span>
                 <ArrowUpRight className="hidden h-5 w-5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent sm:col-span-1 sm:block sm:justify-self-end" />

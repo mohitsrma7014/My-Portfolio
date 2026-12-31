@@ -123,7 +123,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
       <nav
         className={`mx-auto flex max-w-[1240px] items-center justify-between gap-4 rounded-2xl px-4 py-2.5 transition-all duration-500 ${
-          scrolled || menu ? "glass shadow-[0_10px_40px_-20px_rgba(0,0,0,0.8)]" : "border border-transparent"
+          scrolled || menu ? "glass shadow-soft" : "border border-transparent"
         }`}
       >
         <Link href="/" onClick={(e) => { if (onHome) { e.preventDefault(); go("top"); } }} className="flex items-center gap-2.5" aria-label={`${PROFILE.name} — home`}>
@@ -138,10 +138,9 @@ export function Navbar() {
               <a
                 href={`/#${n.id}`}
                 onClick={(e) => { e.preventDefault(); go(n.id); }}
-                className={`relative rounded-full px-3.5 py-2 text-sm transition-colors ${onHome && active === n.id ? "text-text" : "text-muted hover:text-text"}`}
+                className={`relative rounded-full px-3.5 py-2 text-sm transition-colors ${onHome && active === n.id ? "bg-surface-2 text-accent" : "text-muted hover:text-text"}`}
               >
                 {n.label}
-                {onHome && active === n.id && <span className="absolute inset-x-3.5 -bottom-0.5 h-px bg-accent" />}
               </a>
             </li>
           ))}
@@ -156,7 +155,7 @@ export function Navbar() {
           </button>
           <Link
             href="/resume"
-            className="hidden items-center gap-2 rounded-full bg-text px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-accent sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-[#0f4f43] sm:inline-flex"
           >
             <Download className="h-4 w-4" /> Résumé
           </Link>
@@ -233,7 +232,7 @@ function Palette() {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm" onMouseDown={close}>
+    <div className="fixed inset-0 z-[100] flex items-start justify-center bg-[#0f4f43]/25 px-4 pt-[12vh] backdrop-blur-sm" onMouseDown={close}>
       <div role="dialog" aria-label="Command palette" onMouseDown={(e) => e.stopPropagation()} className="glass w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl">
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search className="h-4 w-4 text-muted" />
@@ -251,7 +250,7 @@ function Palette() {
           {filtered.length === 0 && <li className="px-3 py-8 text-center text-sm text-muted">Nothing found.</li>}
           {filtered.map((c, i) => (
             <li key={c.id}>
-              {c.group !== filtered[i - 1]?.group && <p className="px-3 pb-1 pt-3 font-mono text-[10px] uppercase tracking-widest text-muted">{c.group}</p>}
+              {c.group !== filtered[i - 1]?.group && <p className="px-3 pb-1 pt-3 text-xs font-medium text-muted">{c.group}</p>}
               <button
                 onMouseEnter={() => setActive(i)}
                 onClick={c.run}
@@ -349,16 +348,16 @@ function Terminal() {
     if (e.key === "ArrowUp" && history[hIdx + 1] !== undefined) { e.preventDefault(); setHIdx(hIdx + 1); setInput(history[hIdx + 1]); }
     else if (e.key === "ArrowDown") { e.preventDefault(); const n = hIdx - 1; setHIdx(Math.max(n, -1)); setInput(n >= 0 ? history[n] : ""); }
   };
-  const color = { in: "text-text", out: "text-muted", ok: "text-accent", err: "text-[#ff6b6b]" };
+  const color = { in: "text-text", out: "text-muted", ok: "text-accent", err: "text-[#b3402f]" };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center sm:p-6" onMouseDown={close}>
+    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-[#0f4f43]/25 p-3 backdrop-blur-sm sm:items-center sm:p-6" onMouseDown={close}>
       <div
         role="dialog"
         aria-label="Terminal"
         onMouseDown={(e) => e.stopPropagation()}
         onClick={() => inputRef.current?.focus()}
-        className="w-full max-w-3xl overflow-hidden rounded-xl border border-line-strong bg-[#050506]/95 font-mono text-[13px] shadow-[0_0_80px_-20px_var(--accent)]"
+        className="w-full max-w-3xl overflow-hidden rounded-xl border border-line bg-surface font-mono text-[13px] shadow-2xl"
       >
         <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
           <button onClick={close} aria-label="Close terminal" className="h-3 w-3 rounded-full bg-[#ff5f57]" />

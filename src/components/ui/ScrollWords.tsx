@@ -23,7 +23,7 @@ export function ScrollWords({ text, className = "" }: { text: string; className?
       const p = Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0), 1);
       const lit = p * spans.length;
       spans.forEach((s, i) => {
-        s.style.opacity = String(0.14 + 0.86 * Math.min(Math.max(lit - i, 0), 1));
+        s.style.opacity = String(0.3 + 0.7 * Math.min(Math.max(lit - i, 0), 1));
       });
     };
     const onScroll = () => {
@@ -42,7 +42,7 @@ export function ScrollWords({ text, className = "" }: { text: string; className?
   return (
     <p ref={ref} className={className}>
       {words.map((w, i) => (
-        <span key={i} data-w className="transition-opacity duration-200" style={{ opacity: 0.14 }}>
+        <span key={i} data-w className="transition-opacity duration-200" style={{ opacity: 0.3 }}>
           {w}{" "}
         </span>
       ))}

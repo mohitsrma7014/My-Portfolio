@@ -1,17 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { PROFILE } from "@/lib/profile";
 import { siteLd } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { CursorGlow } from "@/components/layout/CursorGlow";
 import { Navbar, Shell } from "@/components/layout/Shell";
 import { Footer } from "@/components/sections/Contact";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
+const poppins = Poppins({ variable: "--font-poppins", weight: ["500", "600"], subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 const TITLE = `${PROFILE.name} — MES & ERP Software Developer | Python, Django & React`;
@@ -56,11 +55,11 @@ export const metadata: Metadata = {
   other: { "geo.region": "IN-RJ", "geo.placename": "Alwar" },
 };
 
-export const viewport: Viewport = { themeColor: "#060607", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#f6faf8", colorScheme: "light" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${grotesk.variable} ${mono.variable}`}>
+    <html lang="en-IN" className={`${inter.variable} ${poppins.variable} ${mono.variable}`}>
       <head>
         <link rel="me" href={PROFILE.social.github} />
         <link rel="me" href={PROFILE.social.linkedin} />
@@ -71,12 +70,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-bg">
             Skip to content
           </a>
-          <CursorGlow />
           <Navbar />
           <main id="main" className="relative z-[1]">{children}</main>
           <Footer />
         </Shell>
-        <div className="noise" aria-hidden="true" />
         <Analytics />
         <SpeedInsights />
       </body>
