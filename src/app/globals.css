@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #060607;
-  --surface: #0c0d10;
-  --surface-2: #121419;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --text: #e9edf6;
-  --muted: #8d95a8;
-  --accent: #b6ff3b;
-  --accent-2: #22d3ee;
-  --warm: #ff7a59;
-  color-scheme: dark;
+  --bg: #f6faf8;
+  --surface: #ffffff;
+  --surface-2: #e6f2ee;
+  --line: rgba(15, 79, 67, 0.1);
+  --line-strong: rgba(15, 79, 67, 0.22);
+  --text: #1d2b2b;
+  --muted: #566965;
+  --accent: #1c7a67;
+  --accent-2: #2b7a9b;
+  --warm: #b5623a;
+  --shadow-soft: 0 1px 2px rgba(15, 79, 67, 0.04), 0 12px 32px -16px rgba(15, 79, 67, 0.18);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -25,8 +26,9 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-warm: var(--warm);
+  --shadow-soft: var(--shadow-soft);
   --font-sans: var(--font-inter);
-  --font-display: var(--font-grotesk);
+  --font-display: var(--font-poppins);
   --font-mono: var(--font-jetbrains);
 }
 
@@ -45,7 +47,7 @@ body {
 
 ::selection {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
-  color: #fff;
+  color: var(--text);
 }
 
 /* Lenis smooth scroll */
@@ -75,18 +77,10 @@ html.lenis body {
 }
 
 @utility text-gradient {
-  background: linear-gradient(100deg, #fff 10%, var(--accent) 55%, var(--accent-2) 95%);
+  background: linear-gradient(100deg, #0f4f43, var(--accent) 50%, #3fa58e);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-@utility grid-bg {
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
 
 @utility glass {
@@ -97,67 +91,34 @@ html.lenis body {
 }
 
 @utility eyebrow {
-  font-family: var(--font-jetbrains), monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  display: inline-block;
+  width: fit-content;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: var(--surface-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--accent);
 }
 
-/* Card with a mouse-following spotlight (set --mx/--my from JS) */
-.spotlight {
-  position: relative;
-  isolation: isolate;
+@utility soft-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  transition: border-color 0.3s, transform 0.3s;
-}
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--accent) 14%, transparent),
-    transparent 60%
-  );
-}
-.spotlight:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-}
-.spotlight:hover::before {
-  opacity: 1;
-}
-
-/* Grain overlay */
-.noise {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  box-shadow: var(--shadow-soft);
 }
 
 /* Reveal-on-scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  filter: blur(6px);
+  transform: translateY(16px);
   transition:
     opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-    filter 0.9s;
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--delay, 0ms);
 }
 .reveal.is-in {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 
 @keyframes marquee {
@@ -173,7 +134,6 @@ html.lenis body {
   from {
     opacity: 0;
     transform: translateY(0.35em);
-    filter: blur(10px);
   }
   to {
     opacity: 1;

@@ -10,26 +10,23 @@ import * as THREE from "three";
 const SKIN = "#f1c6a3";
 const HAIR = "#2a1c16";
 const HOODIE = "#f2f2ee";
-const ACCENT = "#b6ff3b";
-const CYAN = "#22d3ee";
+const ACCENT = "#1c7a67";
+const CYAN = "#2b7a9b";
 
 const CODE = [
-  "import pandas as pd",
-  "from sklearn.ensemble import XGB",
+  "from django.db.models import Sum",
+  "from erp.models import Batch",
   "",
-  "df = pd.read_sql(query, db)",
-  "X, y = features(df), df.target",
+  "def trace(heat_code):",
+  "    return Batch.objects.filter(",
+  "        heat_code=heat_code)",
   "",
-  "model = XGB(n_estimators=400)",
-  "model.fit(X_train, y_train)",
+  "def daily_output(line):",
+  "    qs = line.output.today()",
+  "    return qs.aggregate(",
+  "        total=Sum('qty'))",
   "",
-  "acc = model.score(X_test, y_test)",
-  "print(f'accuracy: {acc:.2%}')",
-  "# >> accuracy: 97.40% ✓",
-  "",
-  "llm = Assistant(rag=faiss_index)",
-  "llm.ask('OEE trend this week?')",
-  "deploy(model, env='prod')  # 🚀",
+  "# plan vs actual, every shift",
 ];
 
 function makeCanvasTexture(w: number, h: number) {
@@ -44,20 +41,20 @@ function makeCanvasTexture(w: number, h: number) {
 
 function panelFrame(ctx: CanvasRenderingContext2D, w: number, h: number, title: string, color: string) {
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "rgba(8,10,12,0.82)";
+  ctx.fillStyle = "rgba(255,255,255,0.94)";
   ctx.strokeStyle = color;
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.roundRect(4, 4, w - 8, h - 8, 22);
   ctx.fill();
   ctx.stroke();
-  ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => {
+  ["#eaa79a", "#ecd08c", "#9bcfae"].forEach((c, i) => {
     ctx.fillStyle = c;
     ctx.beginPath();
     ctx.arc(32 + i * 22, 30, 7, 0, Math.PI * 2);
     ctx.fill();
   });
-  ctx.fillStyle = "#8d95a8";
+  ctx.fillStyle = "#566965";
   ctx.font = "20px ui-monospace, Consolas, monospace";
   ctx.fillText(title, 110, 37);
 }
@@ -88,7 +85,7 @@ export default function Avatar() {
     camera.lookAt(0, 1.0, 0);
 
     // ---------- lights ----------
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1c24, 1.1));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcfe5de, 1.1));
     const key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(2.5, 3.5, 4);
     scene.add(key);
@@ -112,8 +109,8 @@ export default function Avatar() {
       pupil: new THREE.MeshStandardMaterial({ color: "#2a1a12", roughness: 0.2 }),
       frame: new THREE.MeshStandardMaterial({ color: "#0d0d0f", roughness: 0.3, metalness: 0.6 }),
       lip: new THREE.MeshStandardMaterial({ color: "#b5705a", roughness: 0.6 }),
-      accent: new THREE.MeshStandardMaterial({ color: ACCENT, emissive: ACCENT, emissiveIntensity: 0.6 }),
-      laptop: new THREE.MeshStandardMaterial({ color: "#2b2f36", roughness: 0.35, metalness: 0.7 }),
+      accent: new THREE.MeshStandardMaterial({ color: ACCENT, emissive: ACCENT, emissiveIntensity: 0.15 }),
+      laptop: new THREE.MeshStandardMaterial({ color: "#3f8574", roughness: 0.6, metalness: 0 }),
     };
 
     const root = new THREE.Group();
@@ -270,7 +267,7 @@ export default function Avatar() {
     hinge.add(lid);
     // glowing logo on the back of the lid
     const logo = makeCanvasTexture(256, 256);
-    logo.ctx.fillStyle = ACCENT;
+    logo.ctx.fillStyle = "#d3e9e2";
     logo.ctx.font = "bold 120px ui-monospace, Consolas, monospace";
     logo.ctx.textAlign = "center";
     logo.ctx.textBaseline = "middle";
@@ -281,7 +278,7 @@ export default function Avatar() {
     hinge.add(logoMesh);
 
     // desk (also hides the lower body)
-    const desk = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.4, 1.7), new THREE.MeshStandardMaterial({ color: "#101216", roughness: 0.6, metalness: 0.3 }));
+    const desk = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.4, 1.7), new THREE.MeshStandardMaterial({ color: "#bcdcd2", roughness: 0.8 }));
     desk.position.set(0, 0.095 - 0.7, 0.75);
     root.add(desk);
     const edge = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.012, 0.012), mat.accent);
@@ -317,7 +314,7 @@ export default function Avatar() {
       new THREE.PlaneGeometry(1.5, 1.08),
       new THREE.MeshBasicMaterial({ map: code.tex, transparent: true, toneMapped: false, side: THREE.DoubleSide }),
     );
-    codePanel.position.set(-1.5, 1.5, -0.4);
+    codePanel.position.set(-1.3, 1.5, -0.4);
     codePanel.rotation.y = 0.42;
     scene.add(codePanel);
 
@@ -326,13 +323,13 @@ export default function Avatar() {
       new THREE.PlaneGeometry(1.05, 0.8),
       new THREE.MeshBasicMaterial({ map: chart.tex, transparent: true, toneMapped: false, side: THREE.DoubleSide }),
     );
-    chartPanel.position.set(1.5, 1.2, -0.3);
+    chartPanel.position.set(1.35, 1.2, -0.3);
     chartPanel.rotation.y = -0.45;
     scene.add(chartPanel);
 
     const drawCode = (chars: number) => {
       const { ctx } = code;
-      panelFrame(ctx, 640, 460, "model.py", ACCENT);
+      panelFrame(ctx, 640, 460, "trace.py", ACCENT);
       ctx.font = "21px ui-monospace, Consolas, monospace";
       // lines typed so far, scrolled so the newest 13 stay visible
       const typedLines: string[] = [];
@@ -345,9 +342,9 @@ export default function Avatar() {
       const start = Math.max(0, typedLines.length - 13);
       typedLines.slice(start).forEach((shown, i, arr) => {
         const y = 82 + i * 27;
-        ctx.fillStyle = "#4b5160";
+        ctx.fillStyle = "#9db0ab";
         ctx.fillText(String(start + i + 1).padStart(2, " "), 22, y);
-        ctx.fillStyle = shown.startsWith("#") ? ACCENT : /^(import|from|def|print)/.test(shown) ? "#c084fc" : "#e9edf6";
+        ctx.fillStyle = shown.startsWith("#") ? ACCENT : /^(import|from|def|print)/.test(shown) ? "#7a5bb0" : "#1d2b2b";
         ctx.fillText(shown, 64, y);
         if (i === arr.length - 1 && Math.floor(performance.now() / 400) % 2 === 0) {
           ctx.fillStyle = ACCENT;
@@ -359,8 +356,8 @@ export default function Avatar() {
 
     const drawChart = (t: number) => {
       const { ctx } = chart;
-      panelFrame(ctx, 420, 320, "training.log", CYAN);
-      ctx.strokeStyle = "#262a33";
+      panelFrame(ctx, 420, 320, "production", CYAN);
+      ctx.strokeStyle = "#e0ebe7";
       ctx.lineWidth = 1;
       for (let i = 0; i < 4; i++) {
         ctx.beginPath();
@@ -368,7 +365,7 @@ export default function Avatar() {
         ctx.lineTo(395, 90 + i * 50);
         ctx.stroke();
       }
-      // loss curve (falling) + accuracy (rising)
+      // planned vs actual output
       const curve = (fn: (x: number) => number, color: string) => {
         ctx.strokeStyle = color;
         ctx.lineWidth = 4;
@@ -381,21 +378,21 @@ export default function Avatar() {
         }
         ctx.stroke();
       };
-      curve((x) => 0.15 + 0.82 * Math.exp(-x * 4.5), "#ff7a59");
-      curve((x) => 0.97 * (1 - Math.exp(-x * 5)), CYAN);
+      curve((x) => 0.12 + 0.78 * x, "#d08a63");
+      curve((x) => 0.08 + 0.74 * x + 0.05 * Math.sin(x * 9), CYAN);
       ctx.font = "18px ui-monospace, Consolas, monospace";
       ctx.fillStyle = CYAN;
-      ctx.fillText("acc 0.974", 260, 74);
-      ctx.fillStyle = "#ff7a59";
-      ctx.fillText("loss ↓", 150, 74);
+      ctx.fillText("actual", 260, 74);
+      ctx.fillStyle = "#d08a63";
+      ctx.fillText("plan", 150, 74);
       chart.tex.needsUpdate = true;
     };
 
     // floating glyphs
     const glyphs: { sprite: THREE.Sprite; r: number; speed: number; y: number; phase: number }[] = [];
-    ["{ }", "</>", "λ", "AI", "01", "SQL", "py", "∑"].forEach((g, i) => {
+    ["{ }", "</>", "QC", "AI", "01", "SQL", "py", "OEE"].forEach((g, i) => {
       const { ctx, tex } = makeCanvasTexture(128, 128);
-      ctx.font = "bold 54px ui-monospace, Consolas, monospace";
+      ctx.font = "bold 44px ui-monospace, Consolas, monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = i % 2 ? CYAN : ACCENT;

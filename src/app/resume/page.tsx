@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const H2 = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="border-b border-line pb-2 font-mono text-xs uppercase tracking-[0.2em] text-accent">{children}</h2>
+  <h2 className="border-b border-line pb-2 font-display text-lg font-semibold text-accent">{children}</h2>
 );
 
 export default function ResumePage() {
@@ -23,7 +23,7 @@ export default function ResumePage() {
     <article className="pt-36 pb-20 sm:pt-44">
       <JsonLd data={breadcrumbLd([{ name: "Résumé", path: "/resume" }])} />
       <div className="container-x max-w-4xl">
-        <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted">
           <Link href="/" className="hover:text-text">Home</Link> / <span className="text-accent">Résumé</span>
         </nav>
 
@@ -56,7 +56,7 @@ export default function ResumePage() {
               <div key={e.company}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-display text-xl font-semibold">{e.role} · <span className="text-accent">{e.company}</span></h3>
-                  <p className="font-mono text-xs text-muted">{e.period} · {e.place}</p>
+                  <p className="text-sm text-muted">{e.period} · {e.place}</p>
                 </div>
                 <ul className="mt-3 list-disc space-y-1.5 pl-5 text-text/85 marker:text-accent">
                   {e.points.map((p) => <li key={p}>{p}</li>)}
@@ -73,7 +73,7 @@ export default function ResumePage() {
               <li key={p.title}>
                 <Link href={`/projects/${projectSlug(p)}`} className="font-display text-lg font-semibold hover:text-accent">{p.title}</Link>
                 {p.badge && <span className="ml-2 text-xs text-accent">({p.badge})</span>}
-                <p className="text-sm text-muted">{p.summary} <span className="font-mono text-xs">· {p.tech.slice(0, 4).join(", ")}</span></p>
+                <p className="text-sm text-muted">{p.summary} <span>· {p.tech.slice(0, 4).join(", ")}</span></p>
               </li>
             ))}
           </ul>

@@ -208,42 +208,42 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const SKILLS: { group: string; items: { name: string; level: number; note: string }[] }[] = [
+export const SKILLS: { group: string; items: { name: string; note: string }[] }[] = [
   {
     group: "AI & Machine Learning",
     items: [
-      { name: "Scikit-learn / XGBoost", level: 85, note: "Classification, regression, evaluation" },
-      { name: "OpenAI APIs / LLMs", level: 80, note: "GPT integration, agents, chatbots" },
-      { name: "NLP & FAISS", level: 80, note: "Embeddings, semantic search, RAG" },
-      { name: "TensorFlow / Deep Learning", level: 75, note: "Neural networks, NLP models" },
-      { name: "Hugging Face", level: 70, note: "Transformers, pretrained models" },
+      { name: "Scikit-learn / XGBoost", note: "Classification, regression, evaluation" },
+      { name: "OpenAI APIs / LLMs", note: "GPT integration, agents, chatbots" },
+      { name: "NLP & FAISS", note: "Embeddings, semantic search, RAG" },
+      { name: "TensorFlow / Deep Learning", note: "Neural networks, NLP models" },
+      { name: "Hugging Face", note: "Transformers, pretrained models" },
     ],
   },
   {
     group: "Languages",
     items: [
-      { name: "Python", level: 90, note: "ML pipelines, APIs, automation" },
-      { name: "SQL", level: 85, note: "Complex queries, optimisation" },
-      { name: "JavaScript / TypeScript", level: 75, note: "Dashboards, web apps" },
-      { name: "Bash", level: 70, note: "Scripting, automation" },
+      { name: "Python", note: "ML pipelines, APIs, automation" },
+      { name: "SQL", note: "Complex queries, optimisation" },
+      { name: "JavaScript / TypeScript", note: "Dashboards, web apps" },
+      { name: "Bash", note: "Scripting, automation" },
     ],
   },
   {
     group: "Backend & Data",
     items: [
-      { name: "Django / DRF", level: 85, note: "REST APIs, production systems" },
-      { name: "Pandas / NumPy", level: 90, note: "Cleaning, feature engineering" },
-      { name: "PostgreSQL / MySQL", level: 80, note: "Design, migrations, tuning" },
-      { name: "React / Next.js / Node.js", level: 70, note: "APIs, modern web apps" },
+      { name: "Django / DRF", note: "REST APIs, production systems" },
+      { name: "Pandas / NumPy", note: "Cleaning, feature engineering" },
+      { name: "PostgreSQL / MySQL", note: "Design, migrations, tuning" },
+      { name: "React / Next.js / Node.js", note: "APIs, modern web apps" },
     ],
   },
   {
     group: "Visualisation & Tools",
     items: [
-      { name: "Plotly / Dash", level: 75, note: "Interactive dashboards" },
-      { name: "Matplotlib / Seaborn", level: 80, note: "Statistical visuals, EDA" },
-      { name: "Git / GitHub", level: 85, note: "Version control, collaboration" },
-      { name: "Docker · AWS · GCP", level: 65, note: "Containers, cloud basics" },
+      { name: "Plotly / Dash", note: "Interactive dashboards" },
+      { name: "Matplotlib / Seaborn", note: "Statistical visuals, EDA" },
+      { name: "Git / GitHub", note: "Version control, collaboration" },
+      { name: "Docker · AWS · GCP", note: "Containers, cloud basics" },
     ],
   },
 ];

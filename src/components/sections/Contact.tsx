@@ -40,50 +40,50 @@ export function Contact() {
   const input = "w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted focus:border-accent";
 
   return (
-    <section id="contact" className="scroll-mt-24 py-24 sm:py-32">
+    <section id="contact" className="scroll-mt-24 py-20 sm:py-28">
       <div className="container-x">
         <SectionHeading
           eyebrow="Contact"
-          title={<>Have a role, project or idea? <span className="text-gradient">Let&apos;s talk.</span></>}
+          title={<>Have a role, project or idea? <span className="text-accent">Let&apos;s talk.</span></>}
           sub={`${PROFILE.availability}. I usually reply within a day.`}
         />
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             {status === "sent" ? (
-              <div className="flex h-full min-h-[360px] flex-col items-center justify-center rounded-3xl border border-line bg-surface p-10 text-center">
+              <div className="flex h-full min-h-[360px] flex-col items-center justify-center rounded-3xl soft-card p-10 text-center">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-accent text-bg"><Check className="h-7 w-7" /></span>
                 <p className="mt-6 font-display text-3xl font-semibold">Message sent!</p>
                 <p className="mt-2 text-muted">Thanks for reaching out — I&apos;ll get back to you soon.</p>
               </div>
             ) : (
-              <form onSubmit={submit} className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+              <form onSubmit={submit} className="rounded-3xl soft-card p-6 sm:p-8">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block">
-                    <span className="mb-2 block font-mono text-[11px] uppercase tracking-widest text-muted">Name *</span>
+                    <span className="mb-2 block text-xs font-medium text-muted">Name *</span>
                     <input name="name" required autoComplete="name" placeholder="Your name" className={input} />
                   </label>
                   <label className="block">
-                    <span className="mb-2 block font-mono text-[11px] uppercase tracking-widest text-muted">Email *</span>
+                    <span className="mb-2 block text-xs font-medium text-muted">Email *</span>
                     {/* suppressHydrationWarning: email-helper extensions (e.g. Temp Mail) inject attributes before React hydrates */}
                     <input name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={input} suppressHydrationWarning />
                   </label>
                   <label className="block sm:col-span-2">
-                    <span className="mb-2 block font-mono text-[11px] uppercase tracking-widest text-muted">Subject</span>
+                    <span className="mb-2 block text-xs font-medium text-muted">Subject</span>
                     <input name="subject" placeholder="Job opportunity, freelance project, collaboration…" className={input} />
                   </label>
                   <label className="block sm:col-span-2">
-                    <span className="mb-2 block font-mono text-[11px] uppercase tracking-widest text-muted">Message *</span>
+                    <span className="mb-2 block text-xs font-medium text-muted">Message *</span>
                     <textarea name="message" required rows={5} placeholder="Tell me a little about it…" className={`${input} resize-y`} />
                   </label>
                   <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                 </div>
                 <button
                   disabled={status === "sending"}
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg transition-shadow hover:shadow-[0_0_30px_-4px_var(--accent)] disabled:opacity-60"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg transition-colors hover:bg-[#0f4f43] disabled:opacity-60"
                 >
                   {status === "sending" ? "Sending…" : "Send message"} <ArrowRight className="h-4 w-4" />
                 </button>
-                {status === "error" && <p className="mt-4 text-sm text-[#ff6b6b]">{error}</p>}
+                {status === "error" && <p className="mt-4 text-sm text-[#b3402f]">{error}</p>}
               </form>
             )}
           </Reveal>
@@ -94,13 +94,13 @@ export function Contact() {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel={c.label === "LinkedIn" || c.label === "GitHub" ? "me noopener noreferrer" : "noopener noreferrer"}
-                className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-accent"
+                className="group flex items-center gap-4 rounded-2xl soft-card p-4 transition-colors hover:border-accent"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-xl border border-line text-accent">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-surface-2 text-accent">
                   <c.icon className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block font-mono text-[10px] uppercase tracking-widest text-muted">{c.label}</span>
+                  <span className="block text-xs font-medium text-muted">{c.label}</span>
                   <span className="block font-medium group-hover:text-accent">{c.value}</span>
                 </span>
               </a>
@@ -115,18 +115,17 @@ export function Contact() {
 export function Footer() {
   const { open, scrollTo } = useShell();
   return (
-    <footer className="relative mt-12 overflow-hidden border-t border-line">
+    <footer className="relative mt-12 overflow-hidden ">
       <div className="container-x pointer-events-none select-none pt-12">
         <p
           aria-hidden="true"
-          className="font-display text-[19vw] font-bold leading-[0.85] tracking-tighter text-transparent lg:text-[15rem]"
-          style={{ WebkitTextStroke: "1px var(--line-strong)" }}
+          className="font-display text-[19vw] font-semibold leading-[0.85] tracking-tighter text-surface-2 lg:text-[12rem]"
         >
           mohit.
         </p>
       </div>
       <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-4 py-6 font-mono text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}</span>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/projects" className="hover:text-accent">projects</Link>
