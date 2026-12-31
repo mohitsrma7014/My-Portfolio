@@ -3,7 +3,7 @@ import { PROFILE } from "@/lib/profile";
 import { PERSON_ID } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Hero } from "@/components/sections/Hero";
-import { About, Marquee, Philosophy } from "@/components/sections/About";
+import { About, Direction, Marquee, Philosophy } from "@/components/sections/About";
 import { Education, Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
@@ -32,6 +32,7 @@ export default function Home() {
       <Projects />
       <Skills />
       <Education />
+      <Direction />
       <Contact />
     </>
   );

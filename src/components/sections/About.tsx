@@ -22,7 +22,7 @@ function Code() {
       <code>
         <span className={c}># about.py</span>{"\n"}
         <span className={k}>class</span> <span className="text-[#2b7a9b]">MohitSharma</span>:{"\n"}
-        {"    "}role     = <span className={s}>&quot;MES &amp; ERP Software Developer&quot;</span>{"\n"}
+        {"    "}role     = <span className={s}>&quot;Software Developer&quot;</span>{"\n"}
         {"    "}based_in = <span className={s}>&quot;Alwar, Rajasthan 🇮🇳&quot;</span>{"\n"}
         {"    "}works_at = <span className={s}>&quot;Daikin&quot;</span>{"\n"}
         {"    "}stack    = [<span className={s}>&quot;Python&quot;</span>, <span className={s}>&quot;Django&quot;</span>, <span className={s}>&quot;React&quot;</span>, <span className={s}>&quot;SQL&quot;</span>]{"\n"}
@@ -70,6 +70,28 @@ export function About() {
             </Reveal>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function Direction() {
+  const { title, text, steps } = PROFILE.direction;
+  return (
+    <section className="py-20 sm:py-28">
+      <div className="container-x">
+        <SectionHeading eyebrow="What's next" title={title} sub={text} />
+        <ol className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          {steps.map((s, i) => {
+            const next = i === steps.length - 1;
+            return (
+              <Reveal as="li" key={s.title} delay={i * 80} className={`rounded-3xl p-6 ${next ? "border border-dashed border-accent/50" : "soft-card"}`}>
+                <h3 className="font-display text-lg font-semibold">{s.title}</h3>
+                <p className={`mt-1.5 text-sm ${next ? "font-medium text-accent" : "text-muted"}`}>{s.note}</p>
+              </Reveal>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
