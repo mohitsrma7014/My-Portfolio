@@ -7,10 +7,10 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 
 export const metadata: Metadata = pageMeta({
-  title: "Résumé — Data Scientist & ML Engineer",
-  description: `Résumé of ${PROFILE.name}, Data Scientist & ML Engineer — SSB Engineers, Auring Technologies, NEI. Python, ML, LLMs, Django, SQL. IIT Ropar AI minor. PDF download.`,
+  title: "Résumé — MES & ERP Software Developer",
+  description: `Résumé of ${PROFILE.name}, MES & ERP Software Developer — Daikin, SSB Engineers, Auring Technologies, NEI. Python, Django, React, SQL. IIT Ropar AI minor. PDF download.`,
   path: "/resume",
-  keywords: ["Mohit Sharma resume", "Mohit Sharma CV", "data scientist resume", "ML engineer resume India"],
+  keywords: ["Mohit Sharma resume", "Mohit Sharma CV", "MES developer resume", "ERP developer resume India"],
   type: "profile",
 });
 
@@ -116,7 +116,7 @@ export default function ResumePage() {
           </section>
         </div>
 
-        <p className="mt-12 text-sm text-muted">{PROFILE.availability}. Passionate about AI safety, LLMs and real-world automation.</p>
+        <p className="mt-12 text-sm text-muted">{PROFILE.availability}. Interested in manufacturing software, LLMs and real-world automation.</p>
       </div>
     </article>
   );

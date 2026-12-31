@@ -61,8 +61,7 @@ export function siteLd() {
         address: { "@type": "PostalAddress", addressLocality: "Alwar", addressRegion: "Rajasthan", addressCountry: "IN" },
         sameAs: [PROFILE.social.github, PROFILE.social.linkedin],
         worksFor: [
-          { "@type": "Organization", name: "SSB Engineers Pvt. Ltd." },
-          { "@type": "Organization", name: "Nexvorta", founder: { "@id": PERSON_ID } },
+          { "@type": "Organization", name: "Daikin" },
         ],
         alumniOf: EDUCATION.slice(0, 1).map((e) => ({ "@type": "CollegeOrUniversity", name: e.org })),
         hasCredential: CERTIFICATIONS.map((c) => ({

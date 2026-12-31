@@ -11,7 +11,7 @@ import { useShell } from "@/components/layout/Shell";
 const HeroCanvas = dynamic(() => import("@/components/three/HeroCanvas"), { ssr: false });
 
 const CYCLE: { shape: ShapeId; word: string; color: string; ms: number }[] = [
-  { shape: "name", word: "intelligent systems", color: "#b6ff3b", ms: 5200 },
+  { shape: "name", word: "MES & ERP systems", color: "#b6ff3b", ms: 5200 },
   { shape: "neural", word: "AI assistants", color: "#22d3ee", ms: 4200 },
   { shape: "scatter", word: "ML models", color: "#b6ff3b", ms: 4200 },
   { shape: "heatmap", word: "live dashboards", color: "#ff7a59", ms: 4200 },
@@ -63,7 +63,7 @@ export function Hero() {
             <span key={cur.word} className="inline-block font-medium animate-[wordIn_0.6s_cubic-bezier(.2,.7,.2,1)]" style={{ color: cur.color }}>
               {cur.word}
             </span>{" "}
-            with Python, ML and LLMs.
+            with Python, Django and React.
           </p>
           <p className="mt-3 flex items-center gap-2 text-sm text-muted">
             <MapPin className="h-4 w-4 text-accent" /> {PROFILE.location}
