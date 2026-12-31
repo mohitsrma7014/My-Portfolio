@@ -13,8 +13,8 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const poppins = Poppins({ variable: "--font-poppins", weight: ["500", "600"], subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
-const TITLE = `${PROFILE.name} — MES & ERP Software Developer | Python, Django & React`;
-const DESC = `${PROFILE.name} — MES & ERP Software Developer from Alwar, India. I build production, quality and traceability software and dashboards with Python, Django, React and SQL.`;
+const TITLE = `${PROFILE.name} — Software Developer | Manufacturing, Data & AI`;
+const DESC = `${PROFILE.name} — Software Developer for manufacturing, data and AI from Alwar, India. I build production, quality and traceability software and dashboards with Python, Django, React and SQL.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.url),

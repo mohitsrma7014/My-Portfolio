@@ -1,6 +1,6 @@
 # Mohit Sharma
 
-> Mohit Sharma is an MES and ERP Software Developer from Alwar, Rajasthan, India. He builds production, quality and traceability software and dashboards with Python, Django, React and SQL. MES Developer at Daikin, Neemrana (since Dec 2026).
+> Mohit Sharma is a Software Developer for manufacturing, data and AI from Alwar, Rajasthan, India. He builds production, quality and traceability software and dashboards with Python, Django, React and SQL. MES Developer at Daikin, Neemrana (since Dec 2026). Wants to move into industrial robotics.
 
 Contact: mohitsharma.stack@gmail.com · +91 70140 28949 · https://www.linkedin.com/in/mohitsrma · https://github.com/mohitsrma7014
 

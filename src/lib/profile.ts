@@ -3,7 +3,7 @@
 export const PROFILE = {
   name: "Mohit Sharma",
   firstName: "Mohit",
-  role: "MES & ERP Software Developer",
+  role: "Manufacturing Software & AI Developer",
   roles: ["MES Developer", "ERP Developer", "Full-stack Developer", "AI / LLM Developer"],
   tagline: "I build the software that production and quality teams run on.",
   summary:
@@ -16,6 +16,16 @@ export const PROFILE = {
   phoneHref: "tel:+917014028949",
   whatsappHref: "https://wa.me/917014028949",
   resume: "/Mohit_Sharma_Resume.pdf",
+  direction: {
+    title: "Where I'm heading: industrial robotics",
+    text: "I started with software, and now work on the MES layer that connects it to the shop floor. The step I want to take next is robotics: software that doesn't only report what machines do, but helps them do it. Mechanical engineering, production data and AI are the base I'm building on.",
+    steps: [
+      { title: "Mechanical engineering", note: "B.Tech, 2024" },
+      { title: "Software, data & AI", note: "ERP, dashboards, ML and LLMs" },
+      { title: "MES & shop-floor data", note: "Where I work now" },
+      { title: "Industrial robotics", note: "Where I want to go next" },
+    ],
+  },
   photo: "/profile.jpg",
   social: {
     github: "https://github.com/mohitsrma7014",
